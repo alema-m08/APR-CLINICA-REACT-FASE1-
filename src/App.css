@@ -196,6 +196,36 @@ tr:hover {
   background: #f9f9f9;
 }
 
+/* ====== Botón Eliminar ====== */
+.btn-eliminar {
+  background-color: #dc3545;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  min-width: 80px;
+}
+
+.btn-eliminar:hover {
+  background-color: #c82333;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.btn-eliminar:active {
+  background-color: #bd2130;
+  transform: translateY(0);
+}
+
+.btn-eliminar:focus {
+  outline: 2px solid #dc3545;
+  outline-offset: 2px;
+}
+
 /* ====== Formularios Login y Registro ====== */
 .form-container {
   max-width: 350px;
@@ -343,4 +373,20 @@ body.dark-mode th {
 
 body.dark-mode td {
   border-color: #555;
+}
+
+/* ====== Modo oscuro para botón eliminar ====== */
+body.dark-mode .btn-eliminar {
+  background-color: #dc3545;
+  color: white;
+  border: 1px solid #c82333;
+}
+
+body.dark-mode .btn-eliminar:hover {
+  background-color: #c82333;
+  border-color: #bd2130;
+}
+
+body.dark-mode .btn-eliminar:active {
+  background-color: #bd2130;
 }

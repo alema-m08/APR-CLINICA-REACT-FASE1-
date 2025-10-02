@@ -1,8 +1,14 @@
-function Pacientes({ citas }) {
+function Pacientes({ citas, onEliminarPaciente }) {
   const doctores = [
     "Dr. López", "Dra. Martínez", "Dr. Rivera", "Dra. Gómez", "Dr. Torres",
     "Dra. Ramírez", "Dr. Hernández", "Dra. Castillo", "Dr. Morales", "Dra. Cruz"
   ];
+
+  const handleEliminar = (id) => {
+    if (window.confirm('¿Estás seguro de que deseas eliminar este paciente?')) {
+      onEliminarPaciente(id);
+    }
+  };
 
   return (
     <section>
@@ -17,6 +23,7 @@ function Pacientes({ citas }) {
               <th>Hora</th>
               <th>Tratamiento</th>
               <th>Precio ($)</th>
+              <th>Acciones</th>
             </tr>
           </thead>
           <tbody>
@@ -38,6 +45,14 @@ function Pacientes({ citas }) {
                   <td>{hora}</td>
                   <td>{cita.tratamiento}</td>
                   <td>${precio}</td>
+                  <td>
+                    <button 
+                      className="btn-eliminar"
+                      onClick={() => handleEliminar(cita.id)}
+                    >
+                      Eliminar
+                    </button>
+                  </td>
                 </tr>
               );
             })}

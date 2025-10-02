@@ -55,6 +55,13 @@ function Dashboard({ setIsAuthenticated }) {
     }
   }, []);
 
+  // Función para eliminar paciente
+  const handleEliminarPaciente = (id) => {
+    const nuevasCitas = citas.filter(cita => cita.id !== id);
+    setCitas(nuevasCitas);
+    localStorage.setItem('citas', JSON.stringify(nuevasCitas));
+  };
+
   const handleLogout = () => {
     setIsAuthenticated(false);
     alert('Sesión cerrada.');
@@ -171,7 +178,10 @@ function Dashboard({ setIsAuthenticated }) {
           )}
 
           {activeSection === 'pacientes' && (
-            <Pacientes citas={citas} />
+            <Pacientes 
+              citas={citas} 
+              onEliminarPaciente={handleEliminarPaciente} 
+            />
           )}
 
           {activeSection === 'config' && (
